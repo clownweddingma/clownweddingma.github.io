@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max & Andrea | Nuestra Boda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <h1>Max & Andrea</h1>
+  <p class="date">8 de mayo de 2027 · 12:30 h · l’Ametlla del Vallès</p>
+  <div id="countdown"></div>
+</header>
+
+<section class="card fade-in">
+  <p class="invitation">
+    Si estás leyendo esto es porque formas parte de nuestra historia  
+    y porque no imaginamos este día sin ti.<br><br>
+
+    El <strong>8 de mayo de 2027 a las 12:30 h</strong> celebramos nuestro “sí, quiero”  
+    y nos haría muchísima ilusión compartirlo contigo.<br><br>
+
+    Gracias por vuestro cariño, apoyo y amor durante todo este tiempo.  
+    Nos sentimos muy afortunados de teneros cerca.<br><br>
+
+    Con todo nuestro amor,<br>
+    <strong>Max & Andrea</strong> 💍
+  </p>
+</section>
+
+<section class="fade-in">
+  <h2>📸 Nuestra historia en imágenes</h2>
+  <div class="gallery">
+    <img src="foto1.jpg" alt="Foto 1">
+    <img src="foto2.jpg" alt="Foto 2">
+    <img src="foto3.jpg" alt="Foto 3">
+  </div>
+</section>
+
+<section class="card fade-in">
+  <h2>🕊️ Programa del día</h2>
+  <ul class="timeline">
+    <li><strong>12:30 h</strong> · Ceremonia</li>
+    <li><strong>14:00 h</strong> · Aperitivo</li>
+    <li><strong>15:30 h</strong> · Banquete</li>
+    <li><strong>18:00 h</strong> · Fiesta 🥂</li>
+  </ul>
+</section>
+
+<section class="card fade-in">
+  <h2>📝 Confirmar asistencia</h2>
+
+  <form action="https://formspree.io/f/xkovwqyb" method="POST">
+    <input type="text" name="name" placeholder="Nombre y apellidos" required>
+
+    <select name="attendance" required>
+      <option value="">¿Vendrás a la boda?</option>
+      <option value="sí">Sí, no me lo pierdo 🥂</option>
+      <option value="no">No podré asistir 😢</option>
+    </select>
+
+    <textarea name="message" placeholder="Alergias, comentarios o lo que quieras decirnos 🤍"></textarea>
+
+    <button type="submit">Enviar respuesta</button>
+  </form>
+</section>
+
+<section class="card fade-in">
+  <h2>🗺️ Cómo llegar</h2>
+  <p class="center">
+    La boda se celebrará en <strong>l’Ametlla del Vallès</strong>.<br>
+    Podéis llegar fácilmente en coche desde Barcelona.
+  </p>
+
+  <div class="map">
+    <iframe
+      src="https://www.google.com/maps?q=l'Ametlla%20del%20Vall%C3%A8s&output=embed"
+      loading="lazy">
+    </iframe>
+  </div>
+</section>
+
+<section class="card fade-in">
+  <h2>🎁 Regalos</h2>
+  <p class="center">
+    Lo más importante para nosotros es contar con vuestra presencia.<br><br>
+    Si aun así queréis tener un detalle, estaremos encantados de recibir
+    vuestra ayuda para empezar esta nueva etapa juntos 💛<br><br>
+
+    <strong>IBAN:</strong><br>
+    XXXX XXXX XXXX XXXX XXXX
+  </p>
+</section>
+
+<footer>
+  <p>Os esperamos con muchísima ilusión 🌼</p>
+</footer>
+
+<script>
+  const weddingDate = new Date("May 8, 2027 12:30:00").getTime();
+  const countdownEl = document.getElementById("countdown");
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+      countdownEl.innerHTML = "¡Hoy es el gran día! 💍";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    countdownEl.innerHTML = `Faltan ${days} días ✨`;
+  }, 1000);
+</script>
+
+</body>
+</html>
